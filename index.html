@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADDU HS Batch 2002 — Grand Alumni Homecoming 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #003087;
+      --blue: #0047BB;
+      --sky: #1565C0;
+      --gold: #C9A84C;
+      --gold-light: #F0D080;
+      --white: #FFFFFF;
+      --off-white: #F5F7FA;
+      --light-blue: #E8F0FE;
+      --dark: #0A1628;
+      --text: #1A2744;
+      --muted: #5B6F99;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(0, 30, 87, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--white); font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--gold-light); }
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      background: var(--gold); color: var(--dark) !important;
+      padding: 0.4rem 1.1rem; border-radius: 4px; font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--dark) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #001A54 0%, #003087 40%, #0047BB 75%, #1565C0 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.015) 0px,
+        rgba(255,255,255,0.015) 1px,
+        transparent 1px,
+        transparent 40px
+      );
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold-light); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.5rem 1.2rem; border-radius: 100px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before { content: '★'; font-size: 0.65rem; }
+    .hero-school {
+      color: rgba(255,255,255,0.6);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; margin-bottom: 0.8rem;
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900; color: var(--white);
+      line-height: 1.0; margin-bottom: 0.4rem;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+    .hero-title .gold { color: var(--gold-light); }
+    .hero-subtitle {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s ease 0.3s both;
+    }
+    .hero-date {
+      display: flex; align-items: center; gap: 2rem;
+      justify-content: center; margin-bottom: 3rem;
+      animation: fadeUp 0.6s ease 0.4s both;
+    }
+    .hero-date-item {
+      text-align: center;
+    }
+    .hero-date-item .label {
+      color: rgba(255,255,255,0.5); font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500;
+    }
+    .hero-date-item .value {
+      color: var(--white); font-size: 1.1rem; font-weight: 600;
+      margin-top: 2px;
+    }
+    .hero-divider {
+      width: 1px; height: 36px; background: rgba(255,255,255,0.2);
+    }
+    .hero-buttons {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.6s ease 0.5s both;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--dark); font-weight: 700;
+      padding: 0.9rem 2.2rem; border-radius: 6px;
+      text-decoration: none; font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      color: var(--white); font-weight: 500;
+      padding: 0.9rem 2.2rem; border-radius: 6px;
+      text-decoration: none; font-size: 0.95rem;
+      transition: border-color 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--white); transform: translateY(-2px); }
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: rgba(255,255,255,0.4); font-size: 0.7rem; letter-spacing: 0.1em;
+      text-transform: uppercase; animation: bounce 2s ease infinite;
+    }
+    .hero-scroll::after {
+      content: '↓'; font-size: 1.1rem;
+    }
+
+    /* SECTIONS SHARED */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: inline-block;
+      background: var(--light-blue); color: var(--blue);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900; color: var(--navy);
+      line-height: 1.15; margin-bottom: 1rem;
+    }
+    .section-body {
+      color: var(--muted); font-size: 1.05rem; line-height: 1.75;
+      max-width: 620px;
+    }
+
+    /* ABOUT */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .stat-card {
+      background: var(--navy);
+      padding: 1.5rem; border-radius: 12px;
+      text-align: center;
+    }
+    .stat-card .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 900;
+      color: var(--gold-light); line-height: 1;
+    }
+    .stat-card .desc {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.8rem; margin-top: 0.4rem;
+      font-weight: 500; letter-spacing: 0.04em;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card-main {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--sky) 100%);
+      border-radius: 20px; padding: 3rem;
+      color: var(--white); position: relative; overflow: hidden;
+    }
+    .about-card-main::before {
+      content: '"';
+      position: absolute; top: -0.5rem; right: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 10rem; color: rgba(255,255,255,0.05);
+      line-height: 1;
+    }
+    .about-card-main .quote {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem; font-style: italic;
+      line-height: 1.5; color: rgba(255,255,255,0.92);
+      margin-bottom: 1.5rem;
+    }
+    .about-card-main .attr {
+      color: var(--gold-light); font-size: 0.85rem;
+      font-weight: 600; letter-spacing: 0.05em;
+    }
+    .about-badge {
+      position: absolute; bottom: -1.5rem; right: 2rem;
+      background: var(--gold);
+      color: var(--dark); font-weight: 700;
+      padding: 0.8rem 1.4rem; border-radius: 10px;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    /* TIMELINE */
+    .timeline-section { background: var(--off-white); }
+    .timeline-header { text-align: center; margin-bottom: 3.5rem; }
+    .timeline-header .section-body { margin: 0 auto; }
+    .timeline {
+      position: relative; max-width: 800px; margin: 0 auto;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 50%; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--navy), var(--gold));
+      transform: translateX(-50%);
+    }
+    .tl-item {
+      display: flex; gap: 2rem; align-items: flex-start;
+      margin-bottom: 2.5rem; position: relative;
+    }
+    .tl-item:nth-child(odd) { flex-direction: row-reverse; }
+    .tl-item:nth-child(odd) .tl-content { text-align: right; }
+    .tl-dot {
+      position: absolute; left: 50%; top: 0.4rem;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--gold); border: 3px solid var(--white);
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 3px var(--gold);
+      z-index: 1;
+    }
+    .tl-dot.done { background: var(--navy); box-shadow: 0 0 0 3px var(--navy); }
+    .tl-dot.active { background: var(--gold); box-shadow: 0 0 0 3px var(--gold), 0 0 0 6px rgba(201,168,76,0.3); }
+    .tl-content { flex: 1; padding: 0 2rem; }
+    .tl-date {
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .tl-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+    .tl-desc {
+      font-size: 0.9rem; color: var(--muted); line-height: 1.6;
+    }
+    .tl-tag {
+      display: inline-block; margin-top: 0.5rem;
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; padding: 0.2rem 0.6rem; border-radius: 4px;
+    }
+    .tl-tag.done { background: #E8F5E9; color: #2E7D32; }
+    .tl-tag.upcoming { background: #FFF3E0; color: #E65100; }
+    .tl-tag.active { background: #E3F2FD; color: #1565C0; }
+
+    /* COMMITTEES */
+    .committees { background: var(--white); }
+    .committees-header { margin-bottom: 3rem; }
+    .execom-card {
+      background: linear-gradient(135deg, var(--navy), #1565C0);
+      border-radius: 20px; padding: 2.5rem;
+      color: var(--white); margin-bottom: 2.5rem;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem;
+    }
+    .execom-person { text-align: center; }
+    .execom-person .role {
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--gold-light); margin-bottom: 0.4rem;
+    }
+    .execom-person .name {
+      font-weight: 600; font-size: 0.95rem;
+    }
+    .committees-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .committee-card {
+      border: 1.5px solid #E5EAF3;
+      border-radius: 14px; padding: 1.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .committee-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 4px 20px rgba(0,71,187,0.08);
+    }
+    .committee-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--light-blue); display: flex; align-items: center;
+      justify-content: center; font-size: 1.1rem; margin-bottom: 0.8rem;
+    }
+    .committee-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700; color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+    .committee-card p {
+      font-size: 0.85rem; color: var(--muted); line-height: 1.5;
+    }
+
+    /* CLASS REPS */
+    .class-reps { background: var(--off-white); }
+    .reps-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+      margin-top: 2rem;
+    }
+    .rep-card {
+      background: var(--white); border-radius: 10px;
+      padding: 1rem 1.2rem;
+      border-left: 3px solid var(--blue);
+    }
+    .rep-card .section-name {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--gold); margin-bottom: 0.2rem;
+    }
+    .rep-card .rep-name {
+      font-weight: 600; color: var(--navy); font-size: 0.95rem;
+    }
+
+    /* EVENTS */
+    .events { background: var(--white); }
+    .events-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .event-card {
+      background: var(--off-white); border-radius: 16px;
+      overflow: hidden;
+    }
+    .event-card-top {
+      background: linear-gradient(135deg, var(--navy), var(--sky));
+      padding: 1.5rem; color: var(--white);
+    }
+    .event-card-top .event-date {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--gold-light); margin-bottom: 0.5rem;
+    }
+    .event-card-top h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700;
+    }
+    .event-card-body { padding: 1.2rem 1.5rem; }
+    .event-card-body p {
+      font-size: 0.9rem; color: var(--muted); line-height: 1.6;
+    }
+
+    /* REGISTRATION */
+    .registration {
+      background: linear-gradient(135deg, var(--navy) 0%, #1565C0 100%);
+      color: var(--white); text-align: center;
+    }
+    .registration .section-title { color: var(--white); }
+    .registration .section-body { color: rgba(255,255,255,0.75); margin: 0 auto 2.5rem; }
+    .registration .section-label {
+      background: rgba(201,168,76,0.2); color: var(--gold-light);
+    }
+    .reg-steps {
+      display: flex; justify-content: center; gap: 3rem;
+      margin-bottom: 3rem; flex-wrap: wrap;
+    }
+    .reg-step { text-align: center; max-width: 160px; }
+    .reg-step-num {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,255,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; color: var(--gold-light);
+      margin: 0 auto 0.8rem;
+    }
+    .reg-step p {
+      font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.5;
+    }
+    .reg-note {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px; padding: 1.5rem 2rem;
+      max-width: 600px; margin: 2rem auto 0;
+      font-size: 0.9rem; color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+
+    /* GLOBAL AMBASSADORS */
+    .ambassadors { background: var(--off-white); }
+    .amb-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;
+    }
+    .amb-card {
+      background: var(--white); border-radius: 14px; padding: 1.5rem 2rem;
+      display: flex; align-items: center; gap: 1.2rem;
+    }
+    .amb-icon {
+      font-size: 2rem; flex-shrink: 0;
+    }
+    .amb-card h3 {
+      font-weight: 700; color: var(--navy); margin-bottom: 0.2rem;
+    }
+    .amb-card p {
+      font-size: 0.9rem; color: var(--muted);
+    }
+
+    /* FAQ */
+    .faq { background: var(--white); }
+    .faq-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem;
+    }
+    .faq-item { border-bottom: 1px solid #E5EAF3; padding-bottom: 1.5rem; }
+    .faq-item h3 {
+      font-weight: 700; color: var(--navy); margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+    .faq-item p {
+      font-size: 0.9rem; color: var(--muted); line-height: 1.65;
+    }
+
+    /* CONTACT */
+    .contact { background: var(--navy); color: var(--white); text-align: center; padding: 4rem 2rem; }
+    .contact .section-title { color: var(--white); }
+    .contact-links {
+      display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap;
+    }
+    .contact-link {
+      background: rgba(255,255,255,0.1); color: var(--white);
+      padding: 0.7rem 1.5rem; border-radius: 8px;
+      text-decoration: none; font-weight: 500; font-size: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: background 0.2s;
+    }
+    .contact-link:hover { background: rgba(255,255,255,0.2); }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,0.4);
+      text-align: center; padding: 1.5rem;
+      font-size: 0.8rem;
+    }
+    footer span { color: var(--gold); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .execom-card { grid-template-columns: repeat(2, 1fr); }
+      .committees-grid { grid-template-columns: 1fr; }
+      .events-grid { grid-template-columns: 1fr; }
+      .reps-grid { grid-template-columns: repeat(2, 1fr); }
+      .amb-grid { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .timeline::before { left: 20px; }
+      .tl-item, .tl-item:nth-child(odd) { flex-direction: row; }
+      .tl-item:nth-child(odd) .tl-content { text-align: left; }
+      .tl-dot { left: 20px; }
+      .tl-content { padding-left: 3rem; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    ADDU HS &nbsp;<span>Batch 2002</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#committees">Committees</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#register" class="nav-cta">Register</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-badge">Ateneo de Davao University · High School</div>
+  <p class="hero-school">Grand Alumni Homecoming</p>
+  <h1 class="hero-title">Batch <span class="gold">2002</span></h1>
+  <p class="hero-subtitle">Coming Home. Together Again.</p>
+  <div class="hero-date">
+    <div class="hero-date-item">
+      <div class="label">Host Batch Year</div>
+      <div class="value">2027</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-date-item">
+      <div class="label">Project Duration</div>
+      <div class="value">2026 – Dec 2027</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-date-item">
+      <div class="label">School</div>
+      <div class="value">ADDU · Davao City</div>
+    </div>
+  </div>
+  <div class="hero-buttons">
+    <a href="#register" class="btn-primary">Register Now</a>
+    <a href="#about" class="btn-secondary">Learn More</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <span class="section-label">About the Event</span>
+        <h2 class="section-title">A Milestone Reunion Decades in the Making</h2>
+        <p class="section-body">Ateneo de Davao High School Batch 2002 has been selected as the <strong>host batch</strong> for the Grand Alumni Homecoming. This is our moment — a chance to reconnect, celebrate, and give back to the school that shaped us, no matter where in the world we are today.</p>
+        <p class="section-body" style="margin-top: 1rem;">Our organizing committee has been hard at work since January 2026, with monthly meetings, committee formations, and plans that span all the way to the Grand Reunion in 2027.</p>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="num">3</div>
+            <div class="desc">Planning Meetings Completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">12+</div>
+            <div class="desc">Committees Formed</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">300+</div>
+            <div class="desc">Expected Attendees</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">2027</div>
+            <div class="desc">Grand Reunion Year</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-card-main">
+          <p class="quote">"We are building something bigger than a party — we are rebuilding the bonds of Batch 2002, one section at a time, across every corner of the world."</p>
+          <p class="attr">— EXECOM, Batch 2002</p>
+        </div>
+        <div class="about-badge">🎓 Class of 2002</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+  <div class="container">
+    <div class="timeline-header">
+      <span class="section-label">Preparation Milestones</span>
+      <h2 class="section-title">Our Journey to 2027</h2>
+      <p class="section-body">We're making steady progress. Here's where we've been and where we're headed — so our batchmates around the world can follow along every step of the way.</p>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot done"></div>
+        <div class="tl-content">
+          <div class="tl-date">January 2026</div>
+          <div class="tl-title">Kick-Off Meeting</div>
+          <div class="tl-desc">Inaugural EXECOM meeting. Committees formed, leadership elected, and the roadmap for 2026–2027 was established.</div>
+          <span class="tl-tag done">✓ Completed</span>
+        </div>
+        <div style="flex:1"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot done"></div>
+        <div style="flex:1"></div>
+        <div class="tl-content">
+          <div class="tl-date">February 2026</div>
+          <div class="tl-title">2nd EXECOM Meeting</div>
+          <div class="tl-desc">Theme ideation launched. Class representatives identified per section. Bank account opening initiated. Finance targets set at P6M total budget.</div>
+          <span class="tl-tag done">✓ Completed</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot done"></div>
+        <div class="tl-content">
+          <div class="tl-date">March 21, 2026</div>
+          <div class="tl-title">3rd Meeting — Strategy Session</div>
+          <div class="tl-desc">Website plans finalized, registration database via Google Forms launched, class rep coordination structure set, and branding ideation window opened.</div>
+          <span class="tl-tag done">✓ Completed</span>
+        </div>
+        <div style="flex:1"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot active"></div>
+        <div style="flex:1"></div>
+        <div class="tl-content">
+          <div class="tl-date">March 26 – April 11, 2026</div>
+          <div class="tl-title">Branding & Theme Proposals</div>
+          <div class="tl-desc">Class reps submit theme concepts. Community-driven design process to find a visual identity that resonates across all eras of Batch 2002.</div>
+          <span class="tl-tag active">⚡ In Progress</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-date">April 11, 2026</div>
+          <div class="tl-title">Hybrid Meeting — Finalize Branding</div>
+          <div class="tl-desc">Face-to-face and online hybrid meeting to finalize the batch theme, branding, and 2nd quarter targets.</div>
+          <span class="tl-tag upcoming">→ Upcoming</span>
+        </div>
+        <div style="flex:1"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div style="flex:1"></div>
+        <div class="tl-content">
+          <div class="tl-date">End of April 2026</div>
+          <div class="tl-title">Official Website Launch</div>
+          <div class="tl-desc">Transition from temporary tools to the permanent alumni platform. Domain acquisition and professional hosting go live.</div>
+          <span class="tl-tag upcoming">→ Upcoming</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-date">May 2026</div>
+          <div class="tl-title">Mini Olympics — PickleBall</div>
+          <div class="tl-desc">First batch bonding sports event. Mini Olympics per section as part of the 2nd Quarter fundraising and engagement activities.</div>
+          <span class="tl-tag upcoming">→ Upcoming</span>
+        </div>
+        <div style="flex:1"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div style="flex:1"></div>
+        <div class="tl-content">
+          <div class="tl-date">H2 2026</div>
+          <div class="tl-title">Micro-Events & Fellowships</div>
+          <div class="tl-desc">Block screenings, quarterly activities, and section-level fellowships to build momentum for the Grand Reunion.</div>
+          <span class="tl-tag upcoming">→ Upcoming</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-date">2027</div>
+          <div class="tl-title">🎉 Grand Alumni Homecoming</div>
+          <div class="tl-desc">The main event — a grand reunion bringing together Batch 2002 from Davao and around the world for a night to remember.</div>
+          <span class="tl-tag upcoming">★ The Big One</span>
+        </div>
+        <div style="flex:1"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMMITTEES -->
+<section class="committees" id="committees">
+  <div class="container">
+    <div class="committees-header">
+      <span class="section-label">Leadership & Committees</span>
+      <h2 class="section-title">The Team Behind the Homecoming</h2>
+      <p class="section-body">Our EXECOM works closely with the Golden Jubilarians and a dedicated set of committees covering every aspect of the event.</p>
+    </div>
+    <div class="execom-card">
+      <div class="execom-person">
+        <div class="role">President</div>
+        <div class="name">Pitet Castillo</div>
+      </div>
+      <div class="execom-person">
+        <div class="role">Vice-President</div>
+        <div class="name">Arlan</div>
+      </div>
+      <div class="execom-person">
+        <div class="role">Secretary</div>
+        <div class="name">Cyril Silagan</div>
+      </div>
+      <div class="execom-person">
+        <div class="role">Treasurer</div>
+        <div class="name">Jason Li</div>
+      </div>
+      <div class="execom-person">
+        <div class="role">Audit</div>
+        <div class="name">Shirley Lantin, CPA</div>
+      </div>
+    </div>
+    <div class="committees-grid">
+      <div class="committee-card">
+        <div class="committee-icon">📣</div>
+        <h3>PR / Secretariat</h3>
+        <p>Cyril, Omel, Ana Tesoro</p>
+      </div>
+      <div class="committee-card">
+        <div class="committee-icon">🏛️</div>
+        <h3>Venue & Logistics</h3>
+        <p>GL, Addie, Kix</p>
+      </div>
+      <div class="committee-card">
+        <div class="committee-icon">💰</div>
+        <h3>Finance & Sponsorship</h3>
+        <p>Jason Li, Paige F</p>
+      </div>
+      <div class="committee-card">
+        <div class="committee-icon">🎭</div>
+        <h3>Program & Entertainment</h3>
+        <p>Suji, Kaye, QC</p>
+      </div>
+      <div class="committee-card">
+        <div class="committee-icon">📝</div>
+        <h3>Registration</h3>
+        <p>Lester — Database Management (Kahlil)</p>
+      </div>
+      <div class="committee-card">
+        <div class="committee-icon">🌍</div>
+        <h3>Global Ambassadors</h3>
+        <p>NA/EU: Maan, Yul, Paul P · Asia/Oceania/Africa: Joanne D</p>
+      </div>
+      <div class="committee-card">
+        <div class="committee-icon">🏆</div>
+        <h3>Awards</h3>
+        <p>Kara R</p>
+      </div>
+      <div class="committee-card">
+        <div class="committee-icon">⚽</div>
+        <h3>Sports Committee</h3>
+        <p>Amancio & Kara R</p>
+      </div>
+      <div class="committee-card">
+        <div class="committee-icon">❤️</div>
+        <h3>Outreach / Charity</h3>
+        <p>Krista Pinol, Ems, Jona, Tara L</p>
+      </div>
+      <div class="committee-card">
+        <div class="committee-icon">🔒</div>
+        <h3>Audit</h3>
+        <p>Shirley Lantin, Hanna D</p>
+      </div>
+      <div class="committee-card">
+        <div class="committee-icon">🛡️</div>
+        <h3>Safety</h3>
+        <p>James C</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLASS REPS -->
+<section class="class-reps" id="classreps">
+  <div class="container">
+    <span class="section-label">Section Representatives</span>
+    <h2 class="section-title">Class Reps by Section</h2>
+    <p class="section-body">Each section has a designated representative who serves as the primary point of contact for their classmates.</p>
+    <div class="reps-grid">
+      <div class="rep-card"><div class="section-name">Bellarmine</div><div class="rep-name">Michael Guino</div></div>
+      <div class="rep-card"><div class="section-name">Berchmans</div><div class="rep-name">Gerald Amancio</div></div>
+      <div class="rep-card"><div class="section-name">Borgia</div><div class="rep-name">Kaye Nunez</div></div>
+      <div class="rep-card"><div class="section-name">Campion</div><div class="rep-name">QC Verano</div></div>
+      <div class="rep-card"><div class="section-name">Claver</div><div class="rep-name">Michelle Pelayo</div></div>
+      <div class="rep-card"><div class="section-name">Gonzaga</div><div class="rep-name">TBD</div></div>
+      <div class="rep-card"><div class="section-name">Kostka</div><div class="rep-name">Anton Buenaventura</div></div>
+      <div class="rep-card"><div class="section-name">Jogues</div><div class="rep-name">Hannah Reyes</div></div>
+      <div class="rep-card"><div class="section-name">Pignatelli</div><div class="rep-name">Karla Ortiz</div></div>
+      <div class="rep-card"><div class="section-name">Rodriguez</div><div class="rep-name">Heneza</div></div>
+      <div class="rep-card"><div class="section-name">Regis</div><div class="rep-name">Shalini</div></div>
+      <div class="rep-card"><div class="section-name">Xavier</div><div class="rep-name">Kristina Elchico, MM Piastro</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events" id="events">
+  <div class="container">
+    <span class="section-label">Upcoming Activities</span>
+    <h2 class="section-title">Events & Activities</h2>
+    <p class="section-body">From batch bonding micro-events to the main Grand Reunion, here's what we're planning to bring Batch 2002 together.</p>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-card-top">
+          <div class="event-date">Q2 2026 · May</div>
+          <h3>Mini Olympics — PickleBall</h3>
+        </div>
+        <div class="event-card-body">
+          <p>Section vs. section sports competition. PickleBall and fun runs to kick off our batch bonding activities and build energy for the Grand Reunion.</p>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-top">
+          <div class="event-date">H2 2026</div>
+          <h3>Block Screenings & Fellowships</h3>
+        </div>
+        <div class="event-card-body">
+          <p>Intimate batch gatherings and block screenings — themed around the movies and music we grew up with in 2002. Think LOTR, American Pie, Backstreet Boys nights.</p>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-top">
+          <div class="event-date">2027 · The Big One</div>
+          <h3>Grand Alumni Homecoming</h3>
+        </div>
+        <div class="event-card-body">
+          <p>The main event — a grand reunion bringing together Batch 2002 from Davao and across the globe. Program, awards, entertainment, and a night we'll never forget.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL AMBASSADORS -->
+<section class="ambassadors">
+  <div class="container">
+    <span class="section-label">Batchmates Abroad</span>
+    <h2 class="section-title">Global Ambassadors</h2>
+    <p class="section-body">Wherever you are in the world, you're part of Batch 2002. Our Global Ambassadors are your primary contact for registration and updates.</p>
+    <div class="amb-grid">
+      <div class="amb-card">
+        <div class="amb-icon">🌎</div>
+        <div>
+          <h3>North America & Europe</h3>
+          <p>Maan, Yul, Paul P — reach out to your regional ambassadors to register and stay connected.</p>
+        </div>
+      </div>
+      <div class="amb-card">
+        <div class="amb-icon">🌏</div>
+        <div>
+          <h3>Asia, Oceania & Africa</h3>
+          <p>Joanne D — your point of contact for registration updates, event details, and travel coordination.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION -->
+<section class="registration" id="register">
+  <div class="container">
+    <span class="section-label">Registration</span>
+    <h2 class="section-title">Join the Homecoming</h2>
+    <p class="section-body">Registration is now open! Help us build our official Batch 2002 database. Your info will be kept private and used only for homecoming-related communications.</p>
+    <div class="reg-steps">
+      <div class="reg-step">
+        <div class="reg-step-num">1</div>
+        <p>Fill out the official Google Form with your contact details</p>
+      </div>
+      <div class="reg-step">
+        <div class="reg-step-num">2</div>
+        <p>Confirm your data privacy consent</p>
+      </div>
+      <div class="reg-step">
+        <div class="reg-step-num">3</div>
+        <p>Get updates from your section rep and the EXECOM</p>
+      </div>
+    </div>
+    <a href="#" class="btn-primary" style="font-size:1.05rem; padding: 1rem 2.8rem;">Register Here →</a>
+    <div class="reg-note">
+      📋 <strong>Registration fee:</strong> Estimated at ₱5,000 per person (subject to finalization). Official details will be communicated through your section representative and the batch communication channels. <br><br>
+      🌍 <strong>Based abroad?</strong> Contact your regional Global Ambassador for international registration assistance.
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <span class="section-label">FAQ</span>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h3>When exactly is the Grand Homecoming?</h3>
+        <p>The Grand Alumni Homecoming is planned for 2027. Exact dates will be confirmed and announced through the official website and batch communication channels once finalized.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I register if I'm living abroad?</h3>
+        <p>Reach out to our Global Ambassadors — Maan, Yul, or Paul P (North America/EU) or Joanne D (Asia/Oceania/Africa). They will walk you through the registration process.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much is the registration fee?</h3>
+        <p>The estimated registration fee is ₱5,000 per person. This is subject to change based on committee targets. Final amounts will be communicated by your section representative.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is this only for High School graduates?</h3>
+        <p>This homecoming is specifically organized by and for ADDU High School Batch 2002 alumni. Faculty members are also included in the registration database.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I know my section representative?</h3>
+        <p>Check the Class Reps section above. If your section rep is still TBD, reach out to the EXECOM via the contact details below.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Will there be activities before the Grand Reunion?</h3>
+        <p>Yes! We have Mini Olympics (PickleBall), block screenings, fellowships, and quarterly batch bonding activities planned throughout 2026 to build up to the Grand Reunion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <span class="section-label" style="background:rgba(201,168,76,0.2); color: var(--gold-light);">Stay Connected</span>
+    <h2 class="section-title">Get in Touch</h2>
+    <p style="color: rgba(255,255,255,0.65); margin-top: 0.5rem;">Follow updates, reconnect with batchmates, and stay in the loop.</p>
+    <div class="contact-links">
+      <a href="#" class="contact-link">📘 Facebook Page</a>
+      <a href="#register" class="contact-link">📝 Register Now</a>
+      <a href="mailto:batch2002@adduhs.com" class="contact-link">✉️ Email EXECOM</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 ADDU High School <span>Batch 2002</span> · Grand Alumni Homecoming · Ateneo de Davao University</p>
+  <p style="margin-top:0.4rem; font-size:0.72rem;">Built with 💙 for every Atenean who calls Davao home.</p>
+</footer>
+
+</body>
+</html>

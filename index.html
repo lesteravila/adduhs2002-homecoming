@@ -366,6 +366,12 @@
     .rep-card .rep-name {
       font-weight: 600; color: var(--navy); font-size: 0.95rem;
     }
+    .rep-card.pending { border-left-color: var(--gold); background: #FFFBF0; }
+    .rep-card.pending .section-name { color: #9A6F00; }
+    .need-more {
+      font-size: 0.75rem; font-weight: 400; color: var(--muted);
+      display: block; margin-top: 2px;
+    }
 
     /* EVENTS */
     .events { background: var(--white); }
@@ -527,7 +533,6 @@
     <li><a href="#timeline">Timeline</a></li>
     <li><a href="#committees">Committees</a></li>
     <li><a href="#events">Events</a></li>
-    <li><a href="#register" class="nav-cta">Register</a></li>
   </ul>
 </nav>
 
@@ -555,8 +560,8 @@
     </div>
   </div>
   <div class="hero-buttons">
-    <a href="#register" class="btn-primary">Register Now</a>
-    <a href="#about" class="btn-secondary">Learn More</a>
+    <a href="#about" class="btn-primary">Learn More</a>
+    <a href="#timeline" class="btn-secondary">View Timeline</a>
   </div>
   <div class="hero-scroll">Scroll</div>
 </section>
@@ -637,7 +642,7 @@
         <div class="tl-content">
           <div class="tl-date">March 21, 2026</div>
           <div class="tl-title">3rd Meeting — Strategy Session</div>
-          <div class="tl-desc">Website plans finalized, registration database via Google Forms launched, class rep coordination structure set, and branding ideation window opened.</div>
+          <div class="tl-desc">Website plans finalized, class rep coordination structure set, and branding ideation window opened.</div>
           <span class="tl-tag done">✓ Completed</span>
         </div>
         <div style="flex:1"></div>
@@ -765,11 +770,6 @@
         <p>Suji, Kaye, QC</p>
       </div>
       <div class="committee-card">
-        <div class="committee-icon">📝</div>
-        <h3>Registration</h3>
-        <p>Lester — Database Management (Kahlil)</p>
-      </div>
-      <div class="committee-card">
         <div class="committee-icon">🌍</div>
         <h3>Global Ambassadors</h3>
         <p>NA/EU: Maan, Yul, Paul P · Asia/Oceania/Africa: Joanne D</p>
@@ -810,18 +810,18 @@
     <h2 class="section-title">Class Reps by Section</h2>
     <p class="section-body">Each section has a designated representative who serves as the primary point of contact for their classmates.</p>
     <div class="reps-grid">
-      <div class="rep-card"><div class="section-name">Bellarmine</div><div class="rep-name">Michael Guino</div></div>
-      <div class="rep-card"><div class="section-name">Berchmans</div><div class="rep-name">Gerald Amancio</div></div>
-      <div class="rep-card"><div class="section-name">Borgia</div><div class="rep-name">Kaye Nunez</div></div>
-      <div class="rep-card"><div class="section-name">Campion</div><div class="rep-name">QC Verano</div></div>
-      <div class="rep-card"><div class="section-name">Claver</div><div class="rep-name">Michelle Pelayo</div></div>
-      <div class="rep-card"><div class="section-name">Gonzaga</div><div class="rep-name">TBD</div></div>
-      <div class="rep-card"><div class="section-name">Kostka</div><div class="rep-name">Anton Buenaventura</div></div>
-      <div class="rep-card"><div class="section-name">Jogues</div><div class="rep-name">Hannah Reyes</div></div>
-      <div class="rep-card"><div class="section-name">Pignatelli</div><div class="rep-name">Karla Ortiz</div></div>
-      <div class="rep-card"><div class="section-name">Rodriguez</div><div class="rep-name">Heneza</div></div>
-      <div class="rep-card"><div class="section-name">Regis</div><div class="rep-name">Shalini</div></div>
-      <div class="rep-card"><div class="section-name">Xavier</div><div class="rep-name">Kristina Elchico, MM Piastro</div></div>
+      <div class="rep-card"><div class="section-name">✅ Bellarmine</div><div class="rep-name">Michael Guino &amp; Shirley Lantin</div></div>
+      <div class="rep-card"><div class="section-name">✅ Berchmans</div><div class="rep-name">Krina Tesoro Cruz &amp; Jonah Isaiah</div></div>
+      <div class="rep-card"><div class="section-name">✅ Borgia</div><div class="rep-name">Elaine Loreña &amp; Zenun Kookai</div></div>
+      <div class="rep-card pending"><div class="section-name">📋 Campion</div><div class="rep-name">Patty Basa Tan <span class="need-more">(+ 1 more needed)</span></div></div>
+      <div class="rep-card"><div class="section-name">✅ Claver</div><div class="rep-name">Che Trinity-Geo &amp; Gene Sombito</div></div>
+      <div class="rep-card pending"><div class="section-name">📋 Gonzaga</div><div class="rep-name"><span class="need-more">TBD</span></div></div>
+      <div class="rep-card"><div class="section-name">✅ Kostka</div><div class="rep-name">Anton Buenaventura &amp; Kix Taduran</div></div>
+      <div class="rep-card pending"><div class="section-name">📋 Jogues</div><div class="rep-name"><span class="need-more">TBD</span></div></div>
+      <div class="rep-card"><div class="section-name">✅ Pignatelli</div><div class="rep-name">Karla Ortiz &amp; Joanne Navales</div></div>
+      <div class="rep-card"><div class="section-name">✅ Regis</div><div class="rep-name">Chinchin Solitaria, Larry Rebada &amp; Rommel T. Geyrozaga</div></div>
+      <div class="rep-card pending"><div class="section-name">📋 Rodriguez</div><div class="rep-name">Heneza Candog-Comendador <span class="need-more">(+ 1 more needed)</span></div></div>
+      <div class="rep-card"><div class="section-name">✅ Xavier</div><div class="rep-name">Maryll Piastro &amp; Kristina Elchico</div></div>
     </div>
   </div>
 </section>
@@ -869,53 +869,26 @@
   <div class="container">
     <span class="section-label">Batchmates Abroad</span>
     <h2 class="section-title">Global Ambassadors</h2>
-    <p class="section-body">Wherever you are in the world, you're part of Batch 2002. Our Global Ambassadors are your primary contact for registration and updates.</p>
+    <p class="section-body">Wherever you are in the world, you're part of Batch 2002. Our Global Ambassadors are your primary contact for updates and event details.</p>
     <div class="amb-grid">
       <div class="amb-card">
         <div class="amb-icon">🌎</div>
         <div>
           <h3>North America & Europe</h3>
-          <p>Maan, Yul, Paul P — reach out to your regional ambassadors to register and stay connected.</p>
+          <p>Maan, Yul, Paul P — your regional ambassadors for updates and event coordination.</p>
         </div>
       </div>
       <div class="amb-card">
         <div class="amb-icon">🌏</div>
         <div>
           <h3>Asia, Oceania & Africa</h3>
-          <p>Joanne D — your point of contact for registration updates, event details, and travel coordination.</p>
+          <p>Joanne D — your point of contact for event details and updates from the Asia/Oceania/Africa region.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- REGISTRATION -->
-<section class="registration" id="register">
-  <div class="container">
-    <span class="section-label">Registration</span>
-    <h2 class="section-title">Join the Homecoming</h2>
-    <p class="section-body">Registration is now open! Help us build our official Batch 2002 database. Your info will be kept private and used only for homecoming-related communications.</p>
-    <div class="reg-steps">
-      <div class="reg-step">
-        <div class="reg-step-num">1</div>
-        <p>Fill out the official Google Form with your contact details</p>
-      </div>
-      <div class="reg-step">
-        <div class="reg-step-num">2</div>
-        <p>Confirm your data privacy consent</p>
-      </div>
-      <div class="reg-step">
-        <div class="reg-step-num">3</div>
-        <p>Get updates from your section rep and the EXECOM</p>
-      </div>
-    </div>
-    <a href="#" class="btn-primary" style="font-size:1.05rem; padding: 1rem 2.8rem;">Register Here →</a>
-    <div class="reg-note">
-      📋 <strong>Registration fee:</strong> Estimated at ₱5,000 per person (subject to finalization). Official details will be communicated through your section representative and the batch communication channels. <br><br>
-      🌍 <strong>Based abroad?</strong> Contact your regional Global Ambassador for international registration assistance.
-    </div>
-  </div>
-</section>
 
 <!-- FAQ -->
 <section class="faq" id="faq">
@@ -928,19 +901,7 @@
         <p>The Grand Alumni Homecoming is planned for 2027. Exact dates will be confirmed and announced through the official website and batch communication channels once finalized.</p>
       </div>
       <div class="faq-item">
-        <h3>How do I register if I'm living abroad?</h3>
-        <p>Reach out to our Global Ambassadors — Maan, Yul, or Paul P (North America/EU) or Joanne D (Asia/Oceania/Africa). They will walk you through the registration process.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How much is the registration fee?</h3>
-        <p>The estimated registration fee is ₱5,000 per person. This is subject to change based on committee targets. Final amounts will be communicated by your section representative.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Is this only for High School graduates?</h3>
-        <p>This homecoming is specifically organized by and for ADDU High School Batch 2002 alumni. Faculty members are also included in the registration database.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How do I know my section representative?</h3>
+        <h3>How do I get in touch with my section rep?</h3>
         <p>Check the Class Reps section above. If your section rep is still TBD, reach out to the EXECOM via the contact details below.</p>
       </div>
       <div class="faq-item">
@@ -959,7 +920,6 @@
     <p style="color: rgba(255,255,255,0.65); margin-top: 0.5rem;">Follow updates, reconnect with batchmates, and stay in the loop.</p>
     <div class="contact-links">
       <a href="#" class="contact-link">📘 Facebook Page</a>
-      <a href="#register" class="contact-link">📝 Register Now</a>
       <a href="mailto:batch2002@adduhs.com" class="contact-link">✉️ Email EXECOM</a>
     </div>
   </div>
@@ -968,8 +928,4 @@
 <!-- FOOTER -->
 <footer>
   <p>© 2026 ADDU High School <span>Batch 2002</span> · Grand Alumni Homecoming · Ateneo de Davao University</p>
-  <p style="margin-top:0.4rem; font-size:0.72rem;">Built with 💙 for every Atenean who calls Davao home.</p>
-</footer>
-
-</body>
-</html>
+  <p style="margin-top:0.4rem; font-size:0.72rem;">Built with 💙 for every Atenean who calls
